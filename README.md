@@ -3,6 +3,8 @@
 基于 Spring Boot 3 的校园失物招领 / 物品借用管理系统，采用 Spring Security 做认证与角色权限控制，
 MyBatis-Plus 完成分页与数据访问，Redis 缓存热点数据，Thymeleaf 服务端渲染页面。
 
+> 仓库地址：<https://github.com/534AI/lost-found-springboot>
+
 ## 技术栈
 
 | 层次 | 技术 |
@@ -78,3 +80,5 @@ lost-found/
 
 - 本项目为课程设计作品（《软件框架技术》课程设计），代码结构与功能完整可运行。
 - 敏感配置已脱敏：数据库账号密码通过环境变量注入，仓库内不含任何真实凭据。
+- 已在 JDK 23 + Maven 3.9.9 下通过 `mvnw -DskipTests package` 构建验证（`pom.xml` 中显式声明了
+  Lombok 注解处理器路径，避免 JDK 21+ 关闭隐式注解处理导致 `@Data` 不生效）。
