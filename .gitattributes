@@ -1,0 +1,5 @@
+* text=auto
+# mvnw 需要保持 LF，否则在 Linux/macOS 上执行会报错
+mvnw text eol=lf
+*.sh text eol=lf
+*.cmd text eol=crlf

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>物品借用列表</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", sans-serif;
+        }
+        body {
+            background-color: #f5f7fa;
+        }
+        .header {
+            background-color: #2d8cf0;
+            padding: 0 40px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo {
+            color: #fff;
+            font-size: 22px;
+            font-weight: bold;
+        }
+        .nav-list a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 16px;
+            margin-left: 30px;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+        .nav-list a:hover {
+            background-color: rgba(255,255,255,0.2);
+        }
+        .logout {
+            background-color: #ff6b6b;
+        }
+        .logout:hover {
+            background-color: #ee5252 !important;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 40px;
+        }
+        .page-title {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .msg {
+            color: red;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        .btn-add {
+            display: inline-block;
+            padding: 10px 24px;
+            background-color: #2d8cf0;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 6px;
+            margin-bottom: 25px;
+        }
+        .item-card {
+            background: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            margin-bottom: 20px;
+        }
+        .item-card p {
+            color: #666;
+            line-height: 1.8;
+            margin: 8px 0;
+        }
+        .oper-btn {
+            margin-top: 15px;
+        }
+        .oper-btn a {
+            color: #2d8cf0;
+            text-decoration: none;
+        }
+        .oper-btn button {
+            background: #ff6b6b;
+            color: #fff;
+            border: none;
+            padding: 4px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .pagination {
+            margin-top: 30px;
+            text-align: center;
+        }
+        .pagination a {
+            color: #2d8cf0;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+    </style>
+</head>
+<body>
+<div class="header">
+    <div class="nav">
+        <div class="logo">校园失物招领</div>
+        <div class="nav-list">
+            <a th:href="@{/index}">首页</a>
+            <a th:href="@{/lost/list}">失物列表</a>
+            <a th:href="@{/borrow/list}">物品借用</a>
+            <a th:href="@{/logout}" class="logout">退出登录</a>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <h2 class="page-title">物品借用列表</h2>
+    <p class="msg" th:if="${msg}" th:text="${msg}"></p>
+    <a th:href="@{/borrow/add}" class="btn-add">新增借用</a>
+
+    <div th:each="item : ${page.records}" class="item-card">
+        <h3>物品名称：[[${item.name}]]</h3>
+        <p>借用描述：[[${item.itemDesc}]]</p>
+        <p>借用地点：[[${item.place}]]</p>
+        <p>借用时间：[[${item.createTime}]]</p>
+        <p>状态：
+            <span th:if="${item.status == 0}">借用中</span>
+            <span th:if="${item.status == 1}">已归还</span>
+        </p>
+
+        <div class="oper-btn" th:if="${loginUser.role == 'ROLE_ADMIN' or item.createUserId == loginUser.id}">
+            <!-- 正确取值：item.id -->
+            <a th:href="@{/borrow/edit/{id}(id=${item.id})}">编辑</a>
+            <form th:action="@{/borrow/delete/{id}(id=${item.id})}" method="post" style="display:inline-block;margin-left:15px">
+                <button type="submit" onclick="return confirm('确定删除该数据？')">删除</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="pagination">
+        <span th:if="${page.current > 1}">
+            <a th:href="@{/borrow/list(pageNum=${page.current - 1})}">上一页</a>
+        </span>
+        <span>第[[${page.current}]] / [[${page.pages}]] 页</span>
+        <span th:if="${page.current < page.pages}">
+            <a th:href="@{/borrow/list(pageNum=${page.current + 1})}">下一页</a>
+        </span>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>编辑失物</title>
+</head>
+<body>
+<!-- 顶部导航 -->
+<div class="header">
+    <div class="nav">
+        <div class="logo">校园失物招领系统</div>
+        <div class="nav-list">
+            <a th:href="@{/index}">首页</a>
+            <a th:href="@{/lost/list}">失物招领</a>
+            <a th:href="@{/borrow/list}">物品借用</a>
+            <a th:href="@{/logout}" class="logout">退出登录</a>
+        </div>
+    </div>
+</div>
+
+<!-- 主体区域 -->
+<div class="container">
+    <h2 class="page-title">编辑失物信息</h2>
+    <form th:action="@{/lost/update}" method="post" class="form-box">
+        <input type="hidden" name="id" th:value="${item.id}">
+        <div class="form-item">
+            <label>物品名称：</label>
+            <input type="text" name="itemName" th:value="${item.itemName}" required>
+        </div>
+        <div class="form-item">
+            <label>物品描述：</label>
+            <textarea name="itemDesc" rows="3" th:text="${item.itemDesc}"></textarea>
+        </div>
+        <div class="form-item">
+            <label>丢失地点：</label>
+            <input type="text" name="place" th:value="${item.place}">
+        </div>
+        <div class="form-item">
+            <label>丢失时间：</label>
+            <input type="datetime-local" name="lostTime" th:value="${#dates.format(item.lostTime, 'yyyy-MM-ddTHH:mm')}">
+        </div>
+        <div class="form-item">
+            <label>联系方式：</label>
+            <input type="text" name="contact" th:value="${item.contact}">
+        </div>
+        <div class="form-item">
+            <label>状态：</label>
+            <input type="radio" name="status" value="0" th:checked="${item.status == 0}">待认领
+            <input type="radio" name="status" value="1" th:checked="${item.status == 1}">已认领
+        </div>
+        <div class="form-item">
+            <button type="submit" class="btn-submit">保存修改</button>
+        </div>
+    </form>
+</div>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Microsoft Yahei", sans-serif;
+    }
+    body {
+        background-color: #f5f7fa;
+    }
+    /* 顶部导航栏 */
+    .header {
+        background-color: #2d8cf0;
+        padding: 0 40px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .nav {
+        max-width: 1200px;
+        margin: 0 auto;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .logo {
+        color: #fff;
+        font-size: 22px;
+        font-weight: bold;
+    }
+    .nav-list a {
+        color: #fff;
+        text-decoration: none;
+        font-size: 16px;
+        margin-left: 30px;
+        padding: 8px 12px;
+        border-radius: 4px;
+        transition: background 0.3s;
+    }
+    .nav-list a:hover {
+        background-color: rgba(255,255,255,0.2);
+    }
+    .logout {
+        background-color: #ff6b6b;
+    }
+    .logout:hover {
+        background-color: #ee5252 !important;
+    }
+
+    /* 主体内容 */
+    .container {
+        max-width: 800px;
+        margin: 40px auto;
+        padding: 0 40px;
+    }
+    .page-title {
+        font-size: 24px;
+        color: #333;
+        margin-bottom: 30px;
+    }
+    .form-box {
+        background: #fff;
+        padding: 35px;
+        border-radius: 10px;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    }
+    .form-item {
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+    }
+    .form-item label {
+        width: 120px;
+        color: #333;
+        font-weight: 500;
+    }
+    .form-item input,
+    .form-item textarea {
+        flex: 1;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-size: 14px;
+    }
+    .form-item textarea {
+        resize: vertical;
+    }
+    .btn-submit {
+        background-color: #2d8cf0;
+        color: #fff;
+        border: none;
+        padding: 10px 30px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 16px;
+        transition: background 0.3s;
+    }
+    .btn-submit:hover {
+        background-color: #2478d8;
+    }
+</style>
+</body>
+</html>

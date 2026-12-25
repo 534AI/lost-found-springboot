@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>校园失物招领-登录</title>
+    <style>
+        body {
+            font-family: "微软雅黑";
+            padding: 50px;
+            background: #f5f7fa;
+            text-align: center;
+        }
+
+        .box {
+            width: 400px;
+            margin: 0 auto;
+            padding: 30px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        h3 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .err {
+            color: #f53f3f;
+            font-weight: bold;
+            height: 24px;
+            margin-bottom: 15px;
+        }
+
+        input {
+            width: 260px;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px #ddd solid;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        button {
+            width: 280px;
+            padding: 10px;
+            background: #409eff;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            margin-top: 10px;
+        }
+
+        a {
+            color: #409eff;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+<div class="box">
+    <h3>校园失物招领系统</h3>
+    <p class="err" th:if="${msg}" th:text="${msg}"></p>
+    <!-- 表单地址统一为Security内置/login -->
+    <form th:action="@{/login}" method="post">
+        <div><input type="text" name="username" placeholder="请输入用户名" required></div>
+        <div><input type="password" name="password" placeholder="请输入密码" required></div>
+        <button type="submit">登录</button>
+    </form>
+    <p style="margin-top:20px">没有账号？<a th:href="@{/register}">前往注册</a></p>
+</div>
+</body>
+</html>

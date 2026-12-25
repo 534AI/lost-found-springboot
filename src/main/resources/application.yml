@@ -1,0 +1,10 @@
+spring:
+  profiles:
+    active: dev
+  thymeleaf:
+    cache: false
+  application:
+    name: lost-found
+
+server:
+  port: 8081

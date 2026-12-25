@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>校园失物招领系统 - 首页</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", sans-serif;
+        }
+        body {
+            background-color: #f5f7fa;
+        }
+        /* 顶部导航栏 */
+        .header {
+            background-color: #2d8cf0;
+            padding: 0 40px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo {
+            color: #fff;
+            font-size: 22px;
+            font-weight: bold;
+        }
+        .nav-list a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 16px;
+            margin-left: 30px;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+        .nav-list a:hover {
+            background-color: rgba(255,255,255,0.2);
+        }
+        .logout {
+            background-color: #ff6b6b;
+        }
+        .logout:hover {
+            background-color: #ee5252 !important;
+        }
+
+        /* 主体内容 */
+        .container {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 40px;
+        }
+        .banner {
+            background: #fff;
+            padding: 60px 40px;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .banner h1 {
+            color: #333;
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+        .banner p {
+            color: #666;
+            font-size: 16px;
+            line-height: 1.8;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* 功能模块卡片 */
+        .card-box {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .card {
+            width: 320px;
+            background: #fff;
+            padding: 35px 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .card h3 {
+            font-size: 20px;
+            color: #2d8cf0;
+            margin-bottom: 15px;
+        }
+        .card p {
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+        .card a {
+            display: inline-block;
+            padding: 10px 24px;
+            background-color: #2d8cf0;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: background 0.3s;
+        }
+        .card a:hover {
+            background-color: #2478d8;
+        }
+    </style>
+</head>
+<body>
+<!-- 顶部导航 -->
+<div class="header">
+    <div class="nav">
+        <div class="logo">校园失物招领系统</div>
+        <div class="nav-list">
+            <a th:href="@{/index}">首页</a>
+            <a th:href="@{/lost/list}">失物招领</a>
+            <a th:href="@{/borrow/list}">物品借用</a>
+            <a th:href="@{/logout}" class="logout">退出登录</a>
+        </div>
+    </div>
+</div>
+
+<!-- 主体区域 -->
+<div class="container">
+    <div class="banner">
+        <h1>欢迎使用校园失物招领平台</h1>
+        <p>本平台专为校园师生打造，你可以发布丢失物品、捡到物品信息，也可申请借用公共物品。普通用户仅可管理自己发布的内容，管理员负责平台整体维护，共建整洁有序的校园环境。</p>
+    </div>
+
+    <div class="card-box">
+        <!-- 失物招领卡片 -->
+        <div class="card">
+            <h3>失物招领</h3>
+            <p>发布丢失/捡拾物品信息，填写物品详情、地点与联系方式，帮助师生找回遗失物品。</p>
+            <a th:href="@{/lost/list}">立即前往</a>
+        </div>
+        <!-- 物品借用卡片 -->
+        <div class="card">
+            <h3>物品借用</h3>
+            <p>查看校园可借用公共物品，了解物品库存与存放位置，按需申请使用。</p>
+            <a th:href="@{/borrow/list}">立即前往</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>
